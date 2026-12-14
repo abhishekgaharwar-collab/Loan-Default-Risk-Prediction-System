@@ -1,0 +1,13 @@
+applicant_name,age,amount,duration,installment_rate,present_residence,number_credits,people_liable,status,credit_history,purpose,savings,employment_duration,other_debtors,property,other_installment_plans,housing,job,telephone
+Applicant 1,38,5711,36,4,2,2,1,no checking account,critical account/other credits existing,car (used),... >= 1000 DM,... >= 7 years,none,car or other,none,own,management/self-employed/highly qualified employee/officer,yes
+Applicant 2,23,4110,24,3,4,2,2,... < 100 DM,no credits taken/all credits paid back duly,radio/television,... < 100 DM,... >= 7 years,none,unknown/no property,bank,rent,skilled employee/official,no
+Applicant 3,37,1402,12,3,4,1,1,no checking account,critical account/other credits existing,radio/television,500 <= ... < 1000 DM,4 <= ... < 7 years,none,car or other,none,rent,skilled employee/official,yes
+Applicant 4,24,4272,20,1,4,2,1,... < 100 DM,critical account/other credits existing,radio/television,... < 100 DM,... >= 7 years,none,building society savings agreement/life insurance,none,own,skilled employee/official,no
+Applicant 5,31,3104,18,3,1,1,1,... < 100 DM,no credits taken/all credits paid back duly,others,... < 100 DM,4 <= ... < 7 years,none,building society savings agreement/life insurance,bank,own,skilled employee/official,yes
+Applicant 6,26,3235,24,3,2,1,1,no checking account,existing credits paid back duly till now,domestic appliances,500 <= ... < 1000 DM,... >= 7 years,none,car or other,none,own,management/self-employed/highly qualified employee/officer,yes
+Applicant 7,24,9629,36,4,4,2,1,... < 100 DM,critical account/other credits existing,car (used),... < 100 DM,4 <= ... < 7 years,none,car or other,none,own,skilled employee/official,yes
+Applicant 8,54,1318,12,4,4,1,1,0 <= ... < 200 DM,existing credits paid back duly till now,car (new),... >= 1000 DM,... >= 7 years,none,real estate,none,own,skilled employee/official,yes
+Applicant 9,62,3757,24,4,4,1,1,no checking account,existing credits paid back duly till now,car (new),... < 100 DM,... >= 7 years,co-applicant,unknown/no property,none,for free,skilled employee/official,yes
+Applicant 10,33,950,15,4,3,2,2,... < 100 DM,no credits taken/all credits paid back duly,car (new),... < 100 DM,... >= 7 years,none,car or other,none,rent,skilled employee/official,no
+Applicant 11,26,2069,10,2,1,2,1,no checking account,critical account/other credits existing,radio/television,unknown/no savings account,1 <= ... < 4 years,none,car or other,none,own,skilled employee/official,no
+Applicant 12,24,4605,48,3,4,2,2,... < 100 DM,no credits taken/all credits paid back duly,car (used),... < 100 DM,... >= 7 years,none,unknown/no property,none,for free,skilled employee/official,no

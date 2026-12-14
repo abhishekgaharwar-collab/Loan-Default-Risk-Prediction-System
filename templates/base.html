@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Loan Risk{% endblock %} | Loan Default Risk Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <strong>Loan Default Risk Prediction</strong>
+  {% if g.user %}
+  <nav>
+    <a href="{{ url_for('index') }}">Predict</a>
+    <a href="{{ url_for('batch') }}">Batch upload</a>
+    <a href="{{ url_for('history') }}">History</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <button class="link">Log out ({{ g.user['username'] }})</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<div class="notice">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Academic project. Trained on the German Credit dataset; not for real lending decisions.</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="stats">
+  <div class="card"><p class="score">{{ counts.values()|sum }}</p>Your predictions</div>
+  {% for level in ["Low", "Medium", "High"] %}
+  <div class="card"><p class="score">{{ counts.get(level, 0) }}</p><span class="tag {{ level|lower }}">{{ level }} risk</span></div>
+  {% endfor %}
+</section>
+<section class="card">
+  <h1>Model performance</h1>
+  <p>Selected model: <b>{{ metrics.best_model }}</b>, tested on {{ metrics.test_rows }} unseen applicants.
+     ROC-AUC <b>{{ "%.3f"|format(metrics.final.auc) }}</b>,
+     recall <b>{{ "%.1f"|format(metrics.final.recall * 100) }}%</b>,
+     precision <b>{{ "%.1f"|format(metrics.final.precision * 100) }}%</b>,
+     accuracy <b>{{ "%.1f"|format(metrics.final.accuracy * 100) }}%</b>.</p>
+  <table>
+    <tr><th>Model</th><th>CV AUC</th><th>Test AUC</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+    {% for name, m in metrics.comparison.items() %}
+    <tr><td>{{ name }}</td>{% for k in ["cv_auc","test_auc","accuracy","precision","recall","f1"] %}<td>{{ "%.3f"|format(m[k]) }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+</section>
+<section class="charts">
+  {% for chart in ["class_distribution","default_by_status","default_by_purpose","model_comparison","roc_curve","confusion_matrix","feature_importance"] %}
+  <figure class="card"><img src="{{ url_for('static', filename='charts/' ~ chart ~ '.png') }}" alt="{{ chart.replace('_', ' ') }}"></figure>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Batch upload{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Score many applicants</h1>
+  <p>Upload a CSV with the same columns as the <a href="{{ url_for('sample_csv') }}">sample file</a>. Batch results are shown here and are not saved to history.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="file" name="file" accept=".csv" required>
+    <button>Score file</button>
+  </form>
+</section>
+{% if errors %}<div class="notice">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+{% if results %}
+<section class="card">
+  <h2>{{ results|length }} applicants scored</h2>
+  <table>
+    <tr><th>Applicant</th><th>Default probability</th><th>Risk</th><th>Action</th></tr>
+    {% for r in results %}
+    <tr><td>{{ r.name }}</td><td>{{ r.probability }}%</td><td><span class="tag {{ r.level|lower }}">{{ r.level }}</span></td><td>{{ r.decision }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+{% endblock %}
